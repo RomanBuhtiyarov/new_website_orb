@@ -1,0 +1,7 @@
+public/assets/*
+!public/assets/.htaccess
+.env*
+*.key
+*.pem
+*.zip
+.DS_Store
