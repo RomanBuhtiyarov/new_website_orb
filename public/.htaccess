@@ -1,0 +1,25 @@
+# SEMIDAL - merge before existing rewrite rules. Preserve cPanel PHP handlers.
+Options -Indexes
+
+<FilesMatch "(?i)(^[.](?!well-known$)|~$|[.](?:bak|backup|old|orig|save|swp|sql|sqlite3?|log|ini|env|zip|tar|gz|7z|rar)$)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule "(^|/)[.](?!well-known(?:/|$))" - [F,L,NC]
+</IfModule>
+
+<IfModule mod_headers.c>
+    <Files "index.html">
+        Header always set X-Content-Type-Options "nosniff"
+        Header always set X-Frame-Options "SAMEORIGIN"
+        Header always set Referrer-Policy "strict-origin-when-cross-origin"
+        Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        Header always set Content-Security-Policy "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; media-src 'self' blob:"
+    </Files>
+    <Files "playlist.php">
+        Header always set Cache-Control "private, no-store"
+        Header always set X-Robots-Tag "noindex, nofollow"
+    </Files>
+</IfModule>

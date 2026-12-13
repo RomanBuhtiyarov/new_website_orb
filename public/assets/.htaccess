@@ -1,0 +1,14 @@
+# Dedicated music folder. Allow audio and the optional JSON playlist only.
+Options -Indexes
+<FilesMatch "(?i)^(?!playlist[.]json$)(?![^.].*[.](?:mp3|m4a|ogg|wav|aac|flac|opus|webm|mp4)$).+">
+    Require all denied
+</FilesMatch>
+# Reject script extensions even in multi-extension names.
+<FilesMatch "(?i)[.](?:php[0-9]*|phtml|pht|phar|phps|cgi|pl|py|shtml|sh)(?:[.]|$)">
+    Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Cross-Origin-Resource-Policy "same-origin"
+    Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>
